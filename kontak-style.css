@@ -1,0 +1,315 @@
+:root {
+  --primary-gold: #FCC737;
+  --primary-orange: #F26B0F;
+  --primary-pink: #E73879;
+  --primary-purple: #7E1891;
+  --dark: #2c3e50;
+  --light: #f8f9fa;
+  --gray: #6c757d;
+  --white: #ffffff;
+  --shadow: rgba(0,0,0,0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    background: linear-gradient(135deg, var(--primary-gold), var(--primary-orange));
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/*Navbar enhanced*/
+.navbar {
+    background: linear-gradient(135deg, var(--primary-purple), rgba(44,62,80,0.95)) !important;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 4px 20px var(--shadow);
+}
+
+.navbar-brand {
+    color: var(--primary-gold) !important;
+    font-weight: bold;
+    text-shadow: 0 2px 8px rgba(252,199,55,0.4);
+}
+
+.navbar-nav .nav-link {
+    color: var(--white) !important;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--primary-gold) !important;
+    background: rgba(252,199,55,0.2);
+    border-radius: 8px;
+    transform: translateY(-2px);
+}
+
+@media(max-width: 991px) {
+.offcanvas {
+    z-index: 99999 !important;
+    position: fixed !important;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05)) !important;
+    backdrop-filter: blur(20px) !important;
+    border-left: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+    width: 300px !important;
+    min-height: 100vh;
+}
+ 
+.offcanvas-backdrop {
+    z-index: 99998 !important;
+}
+
+.offcanvas-header {
+    padding: 1.5rem 1.5rem 1rem !important;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.1);
+}
+
+.offcanvas-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.offcanvas-body {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    overflow-y: auto;
+}
+
+.navbar-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    padding: 1rem 1.5rem !important;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    color: var(--white) !important;
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+.nav-link:hover,.nav-link:focus {
+    background: rgba(252,199,55,0.3) !important;
+    color: var(--primary-gold) !important;
+    border-color: rgba(252,199,55,0.4);
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(252,199,55,0.4);
+}
+}
+
+/*Kontak Section*/
+.kontak-section {
+    padding: 80px 20px;
+    min-height: calc(100vh - 80px);
+    overflow: visible !important;
+}
+
+.section-title {
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 3rem;
+    margin-bottom: 60px;
+    font-weight: bold;
+}
+
+.kontak-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    align-items: start;
+}
+
+.kontak-info {
+    flex: 1;
+    min-width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.info-card {
+    background: linear-gradient(135deg, var(--white), var(--light));
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    box-shadow: 0 10px 35px var(--shadow);
+    transition: all 0.4s ease;
+    border: 2px solid rgba(252,199,55,0.2);
+    position: relative;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+.info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-gold), var(--primary-orange));
+}
+
+.info-card:hover {
+    transform: translateY(-10px) rotateX(5deg);
+    box-shadow: 0 25px 60px rgba(252,199,55,0.3);
+    border-color: var(--primary-gold);
+}
+
+.info-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-pink), var(--primary-purple));
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 25px rgba(231,56,121,0.4);
+    transition: all 0.3s ease;
+}
+
+.info-card:hover .info-icon {
+    transform: scale(1.1);
+}
+
+.info-icon i {
+    color: var(--white);
+    font-size: 1.4rem;
+}
+
+.info-text h4 {
+    color: var(--dark);
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.info-text p {
+    color: var(--gray);
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/*Social Links*/
+.social-links {
+    display: flex;
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.social-link {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--primary-gold), var(--primary-orange));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(252,199,55,0.4);
+}
+
+.social-link:hover {
+    transform: translateY(-5px) rotate(360deg);
+    box-shadow: 0 15px 35px rgba(252,199,55,0.6);
+}
+
+/*Peta*/
+iframe {
+    position: relative;
+    z-index: 1;
+}
+
+.kontak-map {
+    flex: 1;
+    min-width: 350px;
+    position: relative;
+    z-index: 1;
+}
+
+.kontak-map h3 {
+    color: var(--dark);
+    margin-bottom: 25px;
+    font-size: 1.7rem;
+    font-weight: bold;
+}
+
+.map-container {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px var(--shadow);
+    border: 3px solid rgba(252,199,55,0.3);
+    transition: box-shadow 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.map-container:hover {
+    box-shadow: 0 25px 60px var(--shadow);
+}
+
+/*Responsive*/
+@media (max-width: 768px) {
+    .kontak-content {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+    }
+    
+    .info-card {
+        padding: 25px 20px;
+        gap: 20px;
+    }
+    
+    .info-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .social-link {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .kontak-section {
+        padding: 50px 15px;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+        margin-bottom: 40px;
+    }
+}
